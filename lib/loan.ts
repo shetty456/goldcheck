@@ -33,7 +33,8 @@ export function calculateLoan(weightGrams: number, purity: Purity, points: Price
   const collateralValue = Math.max(0, weightGrams) * referencePrice(points, purity) / 10;
   const { amount: cap, ltv } = maximumSecuredAmount(collateralValue);
   // Bullet: principal + the full year's interest must fit inside both the LTV cap and its slab.
-  const principal = Math.floor(plan === "bullet" ? cap / (1 + annualRate) : cap);
+  let principal = Math.floor(plan === "bullet" ? cap / (1 + annualRate) : cap);
+  while (plan === "bullet" && principal + Math.round(principal * annualRate) > cap) principal -= 1;
   const interest = Math.round(principal * annualRate);
   const totalPayable = principal + interest;
   return { principal, interest, totalPayable, monthlyOutflow: plan === "monthly" ? Math.round(interest / TERM_MONTHS) : 0, ltv, collateralValue: Math.round(collateralValue), cap: Math.floor(cap) };
