@@ -2,6 +2,8 @@
 
 A five-screen, mobile-first first-loan prototype built with Next.js. GoldCheck is a fictional brand. The product decision is simple: show a range and explain why a bullet loan offers less principal for the same gold.
 
+The interface uses a restrained Material-inspired system: familiar form controls, 48 px or larger tap targets, plain-language screen titles, and one primary action per step. Supporting explanations stay beside the decision they clarify.
+
 ## Run locally
 
 Requires Node.js 20.9 or newer.
@@ -24,8 +26,8 @@ If you later want a clean install when npm is reachable, run `unlink node_module
 1. The estimate opens on a 20 g, 22K chain. Clear the weight to see the hallmark guide. Open **How we value your gold** to see the lower-of-two-prices rule.
 2. Compare **Pay interest monthly** and **Pay at the end**. The latter includes maturity interest in its LTV cap.
 3. Book a doorstep *guidance* appointment or select a fictional partner branch. The valuation and pledge happen at the branch in the borrower's presence.
-4. Review the demo's 7% lower final gold valuation. Accept the revised amount or cancel at no cost.
-5. View the repayment schedule, part-release request, and gold return promise.
+4. The tracker first confirms the booking. Use **Preview a sample valuation** to advance the demo to its 7% lower branch value. Accept the revised amount or cancel at no cost. After acceptance, preview KYC and transfer.
+5. Once the tracker shows **Money sent**, view the repayment schedule, part-release request, and gold return promise.
 
 The three sample customer chips on the first screen show ₹60,000, ₹2.2 lakh, and ₹4 lakh requests. The third crosses into the 80% LTV slab. All bookings, status changes, addresses, and disbursals are local demo state. No personal information is sent to a server.
 
