@@ -23,6 +23,8 @@ Open `http://localhost:3000`. Run `npm test`, `npm run typecheck`, and `npm run 
 
 The three sample customer chips on the first screen show ₹60,000, ₹2.2 lakh, and ₹4 lakh requests. The third crosses into the 80% LTV slab. All bookings, status changes, addresses, and disbursals are local demo state. No personal information is sent to a server.
 
+The matching [native Google Sheet](https://docs.google.com/spreadsheets/d/149aJGbgs7csQnB7tGdsmDEQreSPHM9RgA7vbARRxJ7Y/edit) contains the 30 price rows, 10 jewellery samples, and three customer scenarios.
+
 ## Calculation
 
 [`lib/loan.ts`](lib/loan.ts) holds the single calculation function and its helpers. It values net gold weight at the lower of the preceding 30-day average and the preceding day's price for the chosen purity. It then finds the largest permitted secured amount across the 85%, 80%, and 75% consumption-loan slabs. For bullet repayment, it divides that amount by `1 + annual interest rate` and checks rounding so principal plus maturity interest stays within the cap. The slab check uses the full maturity amount for bullet loans.
