@@ -13,6 +13,12 @@ npm run dev
 
 Open `http://localhost:3000`. Run `npm test`, `npm run typecheck`, and `npm run build` before sharing. The build uses webpack for reliable local builds.
 
+### If you are using the original project folder
+
+This workspace could not reach the npm registry, so its local `node_modules` is temporarily linked to packages already installed on this Mac. In that folder, skip `npm install` and run `npm run dev` from your regular macOS Terminal. If port 3000 is busy, run `npm run dev -- -p 3001` and open `http://localhost:3001`.
+
+If you later want a clean install when npm is reachable, run `unlink node_modules` in this folder, then `npm install`. The symlink is ignored by Git and is not part of a clone.
+
 ## Demo path
 
 1. The estimate opens on a 20 g, 22K chain. Clear the weight to see the hallmark guide. Open **How we value your gold** to see the lower-of-two-prices rule.
